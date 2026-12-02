@@ -1,0 +1,12 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputType>Bundle</OutputType>
+    <OutputName>CloudCoreScreenshot-Setup-$(ReleaseVersion)-x64</OutputName>
+    <DefineConstants>$(DefineConstants);ReleaseVersion=$(ReleaseVersion);AppInstaller=$(AppInstaller)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Bal.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
+  </ItemGroup>
+</Project>

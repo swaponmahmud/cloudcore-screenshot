@@ -1,0 +1,28 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+  <Bundle Id="CloudCoreSoft.CloudCoreScreenshot.Setup" Name="CloudCore Screenshot" Manufacturer="CloudCoreSoft"
+          Version="$(var.ReleaseVersion)" IconSourceFile="../../Assets/CloudCoreScreenshot.ico"
+          DisableModify="yes" DisableRemove="yes" HelpUrl="https://cloudcoresoft.com/">
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="hyperlinkLicense" LicenseUrl="" SuppressOptionsUI="yes"
+          LaunchTarget="[ProgramFiles64Folder]CloudCoreSoft\CloudCore Screenshot\CloudCoreScreenshot.exe" />
+    </BootstrapperApplication>
+    <netfx:DotNetCoreSearch Id="FindDesktopRuntime" Variable="DesktopRuntimeVersion"
+                          RuntimeType="desktop" Platform="x64" MajorVersion="10" />
+    <Chain>
+      <ExePackage Id="MicrosoftDesktopRuntime" DisplayName="Microsoft .NET Desktop Runtime 10 (x64)"
+                  DetectCondition="DesktopRuntimeVersion &gt;= v10.0.0"
+                  InstallArguments="/install /quiet /norestart" Cache="remove"
+                  PerMachine="yes" Permanent="yes" Vital="yes">
+        <!-- Remote payload pinned to Microsoft's Windows x64 installer and SHA-512. -->
+        <ExePackagePayload Name="windowsdesktop-runtime-10.0.15-win-x64.exe"
+                           DownloadUrl="https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/10.0.15/windowsdesktop-runtime-10.0.15-win-x64.exe"
+                           Size="60066584"
+                           Hash="f838960962172f1a769c49fa600e6f60f56f8d08a28e3cb878890ffc2e3a7a2e1b65697588e23efa767b8b8e8523ec01f55e875120507dde16d9a0869102dab3" />
+      </ExePackage>
+      <!-- Windows Installer manages the app in Installed Apps. -->
+      <MsiPackage Id="CloudCoreScreenshot" SourceFile="$(var.AppInstaller)" Visible="yes" Permanent="yes" Vital="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

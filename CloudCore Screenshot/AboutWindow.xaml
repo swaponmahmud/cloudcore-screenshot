@@ -1,0 +1,49 @@
+<Window x:Class="CloudCoreScreenshot.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About CloudCore Screenshot" Icon="Assets/CloudCoreScreenshot.png" Width="500" Height="460"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="#101825" Foreground="#F8FAFC" FontFamily="Segoe UI">
+  <Grid Margin="28">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="68" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Image Source="Assets/CloudCoreScreenshot.png" Width="59" Height="59"
+             HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" />
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Text="CloudCore Screenshot" FontSize="23" FontWeight="SemiBold" />
+        <TextBlock x:Name="VersionText" Foreground="#9FB1C7" Margin="0,4,0,0" />
+      </StackPanel>
+    </Grid>
+
+    <TextBlock Grid.Row="1" Text="Press Print Screen, select an area, then mark it with Pen or Rectangle. Copy it or use Save As to choose PNG or JPEG."
+               TextWrapping="Wrap" Foreground="#C7D3E2" LineHeight="21" Margin="0,23,0,20" />
+
+    <Border Grid.Row="2" Background="#192537" BorderBrush="#30435C" BorderThickness="1" CornerRadius="12" Padding="18">
+      <StackPanel>
+        <TextBlock x:Name="PublisherText" FontSize="18" FontWeight="SemiBold" />
+        <TextBlock Margin="0,8,0,0">
+          <Hyperlink x:Name="PublisherWebsite" NavigateUri="https://cloudcoresoft.com/" RequestNavigate="Website_RequestNavigate"
+                     Foreground="{StaticResource AccentBrush}">https://cloudcoresoft.com/</Hyperlink>
+        </TextBlock>
+        <Border Height="1" Background="#30435C" Margin="0,17,0,14" />
+        <TextBlock Text="DEVELOPER SIGNATURE" Foreground="#7F95AE" FontSize="11" FontWeight="SemiBold" />
+        <TextBlock x:Name="SignatureText" Text="CloudCoreSoft" FontFamily="Segoe Script, Segoe UI"
+                   Foreground="#38D9FF" FontSize="28" Margin="0,4,0,0" />
+        <TextBlock x:Name="CopyrightText" Foreground="#859BB3" FontSize="11" Margin="0,12,0,0" />
+      </StackPanel>
+    </Border>
+
+    <Button Grid.Row="3" Margin="0,20,0,0" Content="Close" IsDefault="True" IsCancel="True"
+            HorizontalAlignment="Right" MinWidth="84" />
+  </Grid>
+</Window>

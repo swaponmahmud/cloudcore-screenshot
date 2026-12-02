@@ -1,0 +1,74 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+  <Package Name="CloudCore Screenshot" Manufacturer="CloudCoreSoft" Version="$(var.ReleaseVersion)"
+           UpgradeCode="B6E8E063-7224-4F8B-A9C9-B59227D7143C" Scope="perMachine" Compressed="yes">
+    <SummaryInformation Description="CloudCore Screenshot x64 installer" Manufacturer="CloudCoreSoft" />
+    <Icon Id="ScreenshotIcon.exe" SourceFile="!(bindpath.Brand)CloudCoreScreenshot.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ScreenshotIcon.exe" />
+    <Property Id="ARPURLINFOABOUT" Value="https://cloudcoresoft.com/" />
+    <Property Id="ARPHELPLINK" Value="https://cloudcoresoft.com/" />
+    <MajorUpgrade Schedule="afterInstallInitialize" AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of CloudCore Screenshot is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <netfx:DotNetCompatibilityCheck Property="SCREENSHOTDESKTOPRUNTIME" RuntimeType="desktop"
+                                   Platform="x64" Version="10.0.0" RollForward="latestPatch" />
+    <Launch Condition='Installed OR SCREENSHOTDESKTOPRUNTIME = "0"'
+            Message="Microsoft .NET Desktop Runtime 10 (x64) is required. Run CloudCore Screenshot Setup.exe to download and install it automatically." />
+
+    <Property Id="DefaultUIFont" Value="WixUI_Font_Normal" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Open CloudCore Screenshot" />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+    <CustomAction Id="LaunchScreenshot" FileRef="ScreenshotExecutable" ExeCommand=""
+                  Execute="immediate" Return="asyncNoWait" />
+    <UI>
+      <UIRef Id="WixUI_Common" />
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Segoe UI" Size="8" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Segoe UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Segoe UI" Size="9" Bold="yes" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="PrepareDlg" />
+      <DialogRef Id="ProgressDlg" />
+      <DialogRef Id="ResumeDlg" />
+      <DialogRef Id="UserExit" />
+      <DialogRef Id="ExitDialog" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="DoAction" Value="LaunchScreenshot" Order="1"
+               Condition="WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 AND NOT Installed AND ACTION = &quot;INSTALL&quot;" />
+      <Publish Dialog="ExitDialog" Control="Finish" Event="EndDialog" Value="Return" Order="999" />
+    </UI>
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="CloudCoreSoftFolder" Name="CloudCoreSoft">
+        <Directory Id="ScreenshotProgramFolder" Name="CloudCore Screenshot" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="ScreenshotFeature" Title="CloudCore Screenshot" Level="1">
+      <ComponentGroupRef Id="ScreenshotFiles" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="ScreenshotFiles" Directory="ScreenshotProgramFolder">
+      <Files Include="!(bindpath.App)CloudCoreScreenshot.dll" />
+      <Files Include="!(bindpath.App)CloudCoreScreenshot.deps.json" />
+      <Files Include="!(bindpath.App)CloudCoreScreenshot.runtimeconfig.json" />
+      <Component Id="ScreenshotExecutableComponent" Guid="*">
+        <File Id="ScreenshotExecutable" Name="CloudCoreScreenshot.exe"
+              Source="!(bindpath.App)CloudCoreScreenshot.exe" KeyPath="yes">
+          <Shortcut Id="ScreenshotStartMenu" Directory="ProgramMenuFolder" Name="CloudCore Screenshot"
+                    Description="Take area screenshots with Print Screen" WorkingDirectory="ScreenshotProgramFolder"
+                    Advertise="yes" Icon="ScreenshotIcon.exe" IconIndex="0" />
+        </File>
+      </Component>
+      <Component Id="ScreenshotStartup" Guid="*" Bitness="always64">
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run"
+                       Name="CloudCore Screenshot" Value="&quot;[#ScreenshotExecutable]&quot; --startup"
+                       Type="string" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

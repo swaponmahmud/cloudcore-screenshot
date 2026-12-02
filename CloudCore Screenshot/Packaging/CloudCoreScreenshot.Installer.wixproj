@@ -1,0 +1,20 @@
+<Project Sdk="WixToolset.Sdk/6.0.2">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <ReleaseVersion Condition="'$(ReleaseVersion)' == ''">1.0.8</ReleaseVersion>
+    <OutputName>CloudCoreScreenshot-Setup-$(ReleaseVersion)-x64</OutputName>
+    <OutputType>Package</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- ICE validation needs the Windows Installer service, which is unavailable in some build sandboxes. -->
+    <SuppressValidation>true</SuppressValidation>
+    <DefineConstants>$(DefineConstants);ReleaseVersion=$(ReleaseVersion)</DefineConstants>
+    <AppPayloadDirectory Condition="'$(AppPayloadDirectory)' == ''">$(MSBuildProjectDirectory)\..\..\artifacts\cloudcore-screenshot\publish-framework-dependent</AppPayloadDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Package.wxs" />
+    <PackageReference Include="WixToolset.UI.wixext" Version="6.0.2" />
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="6.0.2" />
+    <BindPath Include="$(AppPayloadDirectory)" BindName="App" />
+    <BindPath Include="$(MSBuildProjectDirectory)\..\Assets" BindName="Brand" />
+  </ItemGroup>
+</Project>
